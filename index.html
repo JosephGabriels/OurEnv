@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OurEnv - Protecting Our Planet's Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --earth-green: #1a4d2e;
+            --forest-deep: #0d2818;
+            --leaf-bright: #4fc978;
+            --moss-soft: #8ab883;
+            --clay-warm: #d4a574;
+            --sky-pale: #e8f4f2;
+            --stone-gray: #5a6b5f;
+            --paper-cream: #faf8f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--forest-deep);
+            background: var(--paper-cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(26, 77, 46, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--earth-green);
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--stone-gray);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--leaf-bright);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--earth-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .donate-btn {
+            background: var(--leaf-bright);
+            color: white;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 201, 120, 0.3);
+        }
+
+        .donate-btn:hover {
+            background: var(--earth-green);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 77, 46, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: linear-gradient(135deg, var(--earth-green) 0%, var(--forest-deep) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 4rem 5%;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(79, 201, 120, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 184, 131, 0.1) 0%, transparent 50%);
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 span {
+            color: var(--leaf-bright);
+            display: inline-block;
+            animation: floatWord 3s ease-in-out infinite;
+        }
+
+        @keyframes floatWord {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--sky-pale);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--leaf-bright);
+            color: white;
+            box-shadow: 0 8px 25px rgba(79, 201, 120, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(79, 201, 120, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--earth-green);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--paper-cream);
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, var(--forest-deep), transparent);
+            opacity: 0.05;
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--leaf-bright), var(--moss-soft));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--earth-green);
+            font-style: italic;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--stone-gray);
+            font-weight: 500;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--sky-pale), white);
+            position: relative;
+        }
+
+        .mission-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: var(--earth-green);
+            margin-bottom: 2rem;
+            font-style: italic;
+            line-height: 1.1;
+        }
+
+        .mission-text p {
+            font-size: 1.2rem;
+            color: var(--stone-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .mission-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, var(--leaf-bright), var(--earth-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mission-image svg {
+            width: 70%;
+            height: 70%;
+            opacity: 0.9;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 8rem 5%;
+            background: var(--paper-cream);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: var(--earth-green);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: var(--stone-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--moss-soft), var(--leaf-bright));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-image svg {
+            width: 60%;
+            height: 60%;
+            opacity: 0.8;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--sky-pale);
+            color: var(--earth-green);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .project-content h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--forest-deep);
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: var(--stone-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-link {
+            color: var(--leaf-bright);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 1rem;
+        }
+
+        /* Impact Section */
+        .impact {
+            padding: 8rem 5%;
+            background: var(--earth-green);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 201, 120, 0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .impact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .impact-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .impact-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .impact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--leaf-bright);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .impact-item h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .impact-item p {
+            color: var(--sky-pale);
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 8rem 5%;
+            background: white;
+        }
+
+        .team-grid {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-photo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--leaf-bright), var(--moss-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-member h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--forest-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .role {
+            color: var(--leaf-bright);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-member p {
+            color: var(--stone-gray);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg, var(--leaf-bright), var(--earth-green));
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .cta p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--earth-green);
+        }
+
+        .cta .btn-secondary {
+            border-color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--forest-deep);
+            color: var(--sky-pale);
+            padding: 5rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--leaf-bright);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-about p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(79, 201, 120, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--leaf-bright);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--leaf-bright);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--sky-pale);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--leaf-bright);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(232, 244, 242, 0.1);
+            text-align: center;
+            color: var(--moss-soft);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mission-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">OurEnv</div>
+            <ul class="nav-links">
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#donate" class="donate-btn">Donate Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Protecting Our <span>Planet's</span> Future</h1>
+            <p>Join us in our mission to create a sustainable world through conservation, restoration, and community empowerment.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn-primary">Explore Our Work</a>
+                <a href="#impact" class="btn-secondary">See Our Impact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number">2.5M+</div>
+                <div class="stat-label">Trees Planted</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-1">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Active Projects</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-2">
+                <div class="stat-number">45</div>
+                <div class="stat-label">Countries Reached</div>
+            </div>
+            <div class="stat-card fade-in fade-in-delay-3">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">Lives Impacted</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <div class="mission-container">
+            <div class="mission-text">
+                <h2>Our Mission for a Greener Tomorrow</h2>
+                <p>At OurEnv, we believe that environmental protection is not just about preserving nature—it's about securing a livable future for generations to come.</p>
+                <p>We work at the intersection of conservation science, community development, and sustainable innovation to create lasting positive change for our planet.</p>
+                <p>Through strategic partnerships with local communities, governments, and international organizations, we implement comprehensive solutions that address climate change, biodiversity loss, and environmental degradation.</p>
+                <a href="#projects" class="btn-primary" style="margin-top: 1rem;">Discover Our Approach</a>
+            </div>
+            <div class="mission-image">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.2)" />
+                    <path d="M100,40 Q130,60 120,90 T100,120 T80,90 T100,40" fill="rgba(255,255,255,0.9)" />
+                    <circle cx="100" cy="130" r="15" fill="rgba(255,255,255,0.9)" />
+                    <rect x="95" y="145" width="10" height="30" fill="rgba(255,255,255,0.9)" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <h2>Our Global Projects</h2>
+            <p>Making measurable impact through innovative environmental initiatives worldwide</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="70" y="120" width="15" height="60" fill="rgba(255,255,255,0.9)" />
+                        <ellipse cx="77" cy="100" rx="35" ry="50" fill="rgba(255,255,255,0.9)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Reforestation</span>
+                    <h3>Amazon Rainforest Revival</h3>
+                    <p>Large-scale reforestation initiative restoring 50,000 hectares of degraded Amazon rainforest, working directly with indigenous communities to plant native species and protect biodiversity.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #4fc978, #1a4d2e);">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="80" r="30" fill="rgba(255,255,255,0.9)" />
+                        <rect x="85" y="110" width="30" height="70" fill="rgba(255,255,255,0.9)" />
+                        <polygon points="70,110 130,110 100,70" fill="rgba(255,255,255,0.7)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Clean Energy</span>
+                    <h3>Solar Villages Initiative</h3>
+                    <p>Bringing renewable energy to remote communities across Africa and Asia, installing solar panels and training locals in maintenance, impacting over 100,000 people.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #5dbcd2, #1a4d2e);">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50,120 Q100,80 150,120 L150,180 L50,180 Z" fill="rgba(255,255,255,0.9)" />
+                        <circle cx="80" cy="100" r="8" fill="rgba(255,255,255,0.7)" />
+                        <circle cx="120" cy="95" r="6" fill="rgba(255,255,255,0.7)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Ocean Conservation</span>
+                    <h3>Coral Reef Restoration</h3>
+                    <p>Advanced coral farming and restoration techniques protecting marine ecosystems in the Caribbean and Pacific, supporting fish populations and coastal communities.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #8ab883, #4fc978);">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="60" y="100" width="80" height="80" rx="10" fill="rgba(255,255,255,0.9)" />
+                        <circle cx="80" cy="130" r="15" fill="rgba(79,201,120,0.5)" />
+                        <circle cx="120" cy="130" r="15" fill="rgba(79,201,120,0.5)" />
+                        <rect x="90" y="150" width="20" height="25" fill="rgba(79,201,120,0.5)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Sustainable Agriculture</span>
+                    <h3>Organic Farming Network</h3>
+                    <p>Training farmers in regenerative agriculture practices, reducing chemical use while increasing yields and soil health across 25 countries.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #d4a574, #8ab883);">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="90" rx="40" ry="30" fill="rgba(255,255,255,0.9)" />
+                        <path d="M80,110 L120,110 L110,140 L90,140 Z" fill="rgba(255,255,255,0.9)" />
+                        <rect x="95" y="140" width="10" height="30" fill="rgba(255,255,255,0.9)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Wildlife Protection</span>
+                    <h3>Endangered Species Recovery</h3>
+                    <p>Comprehensive conservation programs protecting critically endangered species through habitat restoration, anti-poaching efforts, and breeding programs.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image" style="background: linear-gradient(135deg, #4fc978, #0d2818);">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="50" fill="rgba(255,255,255,0.9)" />
+                        <path d="M100,70 L110,90 L130,90 L115,105 L120,125 L100,110 L80,125 L85,105 L70,90 L90,90 Z" fill="rgba(79,201,120,0.5)" />
+                    </svg>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Education</span>
+                    <h3>Youth Climate Leaders</h3>
+                    <p>Empowering the next generation through environmental education programs, workshops, and leadership training reaching 200,000 students annually.</p>
+                    <a href="#" class="project-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact" id="impact">
+        <div class="impact-container">
+            <div class="impact-header">
+                <h2>Our Environmental Impact</h2>
+                <p style="color: var(--sky-pale); font-size: 1.3rem;">Measurable results driving global change</p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-icon">🌳</div>
+                    <h3>Carbon Offset</h3>
+                    <p>Our reforestation projects sequester over 500,000 tons of CO₂ annually, equivalent to removing 100,000 cars from the road.</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon">💧</div>
+                    <h3>Water Conservation</h3>
+                    <p>Implemented sustainable water management systems saving 50 million liters of water annually in drought-affected regions.</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon">🐾</div>
+                    <h3>Biodiversity Protection</h3>
+                    <p>Protected habitats supporting over 1,200 endangered species through strategic conservation corridors.</p>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-icon">⚡</div>
+                    <h3>Renewable Energy</h3>
+                    <p>Facilitated transition to clean energy for 250+ communities, generating 75 MW of renewable power.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="section-header">
+            <h2>Meet Our Team</h2>
+            <p>Passionate experts dedicated to environmental conservation</p>
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-photo">🌿</div>
+                <h3>Dr. Sarah Chen</h3>
+                <div class="role">Executive Director</div>
+                <p>Environmental scientist with 20+ years experience in conservation biology and sustainable development.</p>
+            </div>
+            <div class="team-member">
+                <div class="team-photo">🌊</div>
+                <h3>Marcus Johnson</h3>
+                <div class="role">Ocean Programs Director</div>
+                <p>Marine biologist specializing in coral reef restoration and coastal ecosystem management.</p>
+            </div>
+            <div class="team-member">
+                <div class="team-photo">🌱</div>
+                <h3>Priya Sharma</h3>
+                <div class="role">Reforestation Lead</div>
+                <p>Forestry expert leading large-scale reforestation initiatives across tropical regions.</p>
+            </div>
+            <div class="team-member">
+                <div class="team-photo">☀️</div>
+                <h3>David Martinez</h3>
+                <div class="role">Clean Energy Director</div>
+                <p>Renewable energy specialist implementing sustainable power solutions in developing nations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="donate">
+        <div class="cta-content">
+            <h2>Join the Movement</h2>
+            <p>Your contribution directly supports environmental projects that create lasting change. Together, we can build a sustainable future for our planet.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Donate Today</a>
+                <a href="#" class="btn-secondary">Become a Volunteer</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>OurEnv</h3>
+                <p>A global environmental NGO committed to protecting our planet through conservation, restoration, and sustainable development initiatives.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📸</a>
+                    <a href="#">🔗</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#mission">About Us</a></li>
+                    <li><a href="#projects">Our Projects</a></li>
+                    <li><a href="#impact">Impact Report</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Get Involved</h4>
+                <ul>
+                    <li><a href="#">Volunteer</a></li>
+                    <li><a href="#">Donate</a></li>
+                    <li><a href="#">Partner With Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">News & Blog</a></li>
+                    <li><a href="#">Research</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 OurEnv. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Add active state to navigation on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+
+                if (navLink && scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.style.color = 'var(--stone-gray)';
+                    });
+                    navLink.style.color = 'var(--earth-green)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
